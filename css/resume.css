@@ -637,51 +637,8 @@ html[lang="en"] .language-switch[lang="ar"] {
   white-space: nowrap;
 }
 
-.device-stage {
-  position: relative;
-  min-height: 600px;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr) max-content;
-  align-items: center;
-  isolation: isolate;
-}
-
 .product-visual {
   min-width: 0;
-}
-
-.concept-note {
-  margin: 24px 0 0;
-  color: var(--muted);
-  text-align: center;
-  font-size: .7rem;
-}
-
-.device-stage::before {
-  display: none;
-}
-
-.device-proof {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-md);
-}
-
-.device-proof-android {
-  transform: none;
-}
-
-.device-proof-ios {
-  transform: none;
-}
-
-.core-connector {
-  z-index: 0;
-  width: 100%;
-  border-top: 2px dashed #8eb0f6;
 }
 
 .device-label {
@@ -695,357 +652,6 @@ html[lang="en"] .language-switch[lang="ar"] {
 .device-label .icon {
   width: 1.15rem;
   height: 1.15rem;
-}
-
-.phone {
-  --phone-screen: #ffffff;
-  --phone-text: #151a22;
-  --phone-secondary: #667085;
-  --phone-subtle: #98a2b3;
-  --phone-panel: #f7f9fc;
-  --phone-panel-border: #edf0f4;
-  --phone-accent: #155eef;
-  --phone-accent-border: #c9d9ff;
-  --phone-control-text: #ffffff;
-  --phone-ring-track: #d9e5ff;
-  --phone-bar: #2e79ef;
-  --phone-weekend: #98a2b3;
-  --phone-nav-indicator: #dce8ff;
-  position: relative;
-  z-index: 2;
-  width: clamp(210px, 17vw, 246px);
-  aspect-ratio: .49;
-  padding: 9px;
-  background: #11151b;
-  border-radius: 35px;
-  box-shadow: var(--phone-shadow);
-}
-
-:root[data-theme="dark"] .phone {
-  --phone-screen: #0b1421;
-  --phone-text: #f9fafb;
-  --phone-secondary: #b8c2d1;
-  --phone-subtle: #718096;
-  --phone-panel: #101c2a;
-  --phone-panel-border: #263449;
-  --phone-accent: #2e90fa;
-  --phone-accent-border: #24568f;
-  --phone-control-text: #ffffff;
-  --phone-ring-track: #1b3761;
-  --phone-bar: #2e90fa;
-  --phone-weekend: #53637b;
-  --phone-nav-indicator: #17345c;
-}
-
-.phone::after {
-  position: absolute;
-  inset: 2px;
-  border: 1px solid rgba(255, 255, 255, .2);
-  border-radius: 33px;
-  content: "";
-  pointer-events: none;
-}
-
-.phone-camera {
-  position: absolute;
-  z-index: 2;
-  top: 17px;
-  left: 50%;
-  width: 11px;
-  height: 11px;
-  background: #0b0d11;
-  border: 2px solid #30343b;
-  border-radius: 50%;
-  transform: translateX(-50%);
-}
-
-.phone-camera-ios {
-  width: 70px;
-  height: 21px;
-  top: 15px;
-  border: 0;
-  border-radius: 20px;
-}
-
-.phone-screen {
-  height: 100%;
-  padding: 22px var(--space-md) 11px;
-  display: flex;
-  flex-direction: column;
-  color: var(--phone-text);
-  background: var(--phone-screen);
-  border-radius: 27px;
-  overflow: hidden;
-}
-
-.app-status,
-.app-title,
-.app-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.app-status {
-  margin-bottom: 14px;
-  font-size: 7px;
-  font-weight: 800;
-}
-
-.status-icons,
-.app-title-group,
-.app-title-actions {
-  display: flex;
-  align-items: center;
-}
-
-.status-icons { gap: 2px; }
-
-.status-icons svg {
-  width: 9px;
-  height: 9px;
-}
-
-.app-title {
-  margin-bottom: 11px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.app-title .icon {
-  width: 12px;
-  height: 12px;
-}
-
-.app-title-group { gap: 7px; }
-.app-title-actions { gap: 8px; }
-
-.app-title-ios {
-  align-items: end;
-  font-size: 16px;
-}
-
-.app-title-ios .icon {
-  width: 13px;
-  height: 13px;
-  margin-bottom: 2px;
-}
-
-.focus-panel {
-  position: relative;
-  min-height: 86px;
-  margin-bottom: 8px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background: var(--phone-panel);
-  border: 1px solid var(--phone-panel-border);
-  border-radius: 9px;
-}
-
-.focus-panel > span:first-child {
-  color: var(--phone-secondary);
-  font-size: 8px;
-}
-
-.focus-panel strong {
-  margin-bottom: 7px;
-  color: var(--phone-accent);
-  font-size: 14px;
-}
-
-.focus-panel .mock-button {
-  min-width: 54px;
-  padding: var(--space-xs) 10px;
-  display: inline-block;
-  color: var(--phone-control-text);
-  background: var(--phone-accent);
-  border: 1px solid var(--phone-accent-border);
-  border-radius: 5px;
-  font-size: 8px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.progress-ring {
-  position: absolute;
-  top: 17px;
-  right: 12px;
-  width: 46px;
-  height: 46px;
-  border: 6px solid var(--phone-ring-track);
-  border-top-color: var(--phone-accent);
-  border-right-color: var(--phone-accent);
-  border-radius: 50%;
-  transform: rotate(14deg);
-}
-
-.task-list {
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 7px;
-  background: var(--phone-panel);
-  border: 1px solid var(--phone-panel-border);
-  border-radius: 9px;
-}
-
-.mock-section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--phone-secondary);
-  font-size: 7px;
-}
-
-.mock-section-header strong {
-  color: var(--phone-text);
-  font-size: 9px;
-}
-
-.task-row,
-.task-row > span {
-  display: flex;
-  align-items: center;
-}
-
-.task-row { justify-content: space-between; }
-.task-row > span { min-width: 0; gap: 6px; white-space: nowrap; }
-
-.task-row i {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 auto;
-  border: 1px solid var(--phone-accent);
-  border-radius: 50%;
-}
-
-.task-row .task-trailing { border-color: var(--phone-subtle); }
-
-.activity-panel {
-  min-height: 70px;
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-}
-
-.activity-bars {
-  height: 52px;
-  padding-top: 5px;
-  display: flex;
-  align-items: end;
-  justify-content: space-around;
-  gap: 4px;
-}
-
-.activity-bars > span {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: end;
-  gap: 3px;
-}
-
-.activity-bars i {
-  width: 5px;
-  height: 45%;
-  background: var(--phone-bar);
-  border-radius: 4px;
-}
-
-.activity-bars span:nth-child(1) i { height: 72%; }
-.activity-bars span:nth-child(2) i { height: 48%; }
-.activity-bars span:nth-child(3) i { height: 78%; }
-.activity-bars span:nth-child(4) i { height: 54%; }
-.activity-bars span:nth-child(5) i { height: 70%; }
-.activity-bars span:nth-child(6) i { height: 50%; }
-.activity-bars span:nth-child(7) i { height: 58%; }
-
-.activity-bars small {
-  color: var(--phone-secondary);
-  font-size: 6px;
-  line-height: 1;
-}
-
-.activity-bars .is-weekend i { background: var(--phone-weekend); }
-
-.app-nav {
-  min-height: 38px;
-  margin-top: auto;
-  padding-top: 5px;
-  color: var(--phone-secondary);
-  border-top: 1px solid var(--phone-panel-border);
-  font-size: 6px;
-}
-
-.app-nav-item {
-  min-width: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.app-nav-icon {
-  position: relative;
-  width: 28px;
-  height: 18px;
-  display: grid;
-  place-items: center;
-}
-
-.app-nav-icon svg {
-  position: relative;
-  z-index: 1;
-  width: 11px;
-  height: 11px;
-}
-
-.app-nav-item.is-active { color: var(--phone-accent); }
-
-.app-nav-android .is-active .app-nav-icon::before {
-  position: absolute;
-  inset: 0;
-  background: var(--phone-nav-indicator);
-  border-radius: 9px;
-  content: "";
-}
-
-.app-nav-ios .app-nav-icon { height: 14px; }
-
-.app-nav-ios .is-active .app-nav-icon::before {
-  display: none;
-}
-
-.shared-core {
-  position: relative;
-  z-index: 1;
-  width: 106px;
-  min-height: 132px;
-  padding: 18px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-md);
-  text-align: center;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.core-mark {
-  width: 32px;
-  height: 32px;
-  display: block;
-}
-
-.shared-core strong {
-  font-size: .8rem;
-  line-height: 1.35;
 }
 
 .section {
@@ -1145,13 +751,6 @@ html[lang="en"] .language-switch[lang="ar"] {
   gap: 16px;
 }
 
-/* Cards share a row height so their tag rows line up. An open disclosure would
-   drag that shared height up with it and leave the other three cards holding a
-   void, so while it is open every card falls back to its own content height. */
-.featured-work:has(#news-shorts-details[data-disclosure-ready][aria-hidden="false"]) {
-  align-items: start;
-}
-
 .work-item {
   position: relative;
   min-width: 0;
@@ -1169,8 +768,7 @@ html[lang="en"] .language-switch[lang="ar"] {
   transition: transform .3s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease);
 }
 
-a.work-item:hover,
-.work-item-news:hover {
+a.work-item:hover{
   background: var(--surface-blue);
   border-color: var(--blue);
   transform: translateY(-3px);
@@ -1183,12 +781,6 @@ a.work-item:hover,
 }
 
 a.work-item:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 4px;
-  transform: translateY(-3px);
-}
-
-.work-item-news:has(.news-toggle:focus-visible) {
   outline: 3px solid var(--blue);
   outline-offset: 4px;
   transform: translateY(-3px);
@@ -1218,11 +810,6 @@ a.work-item:focus-visible {
   flex-direction: column;
 }
 
-.work-item-news {
-  row-gap: 0;
-  cursor: pointer;
-}
-
 .project-monogram {
   width: 82px;
   height: 82px;
@@ -1235,8 +822,6 @@ a.work-item:focus-visible {
 }
 
 .project-ww { background: #173f9d; }
-.project-news { background: #ef002f; }
-.project-cv { background: #7f4bd7; }
 .project-sgs { background: #ff6b0b; font-size: 20px; }
 .project-smart { background: #123047; font-size: 20px; }
 .project-we { background: #64288f; font-size: 20px; }
@@ -1376,137 +961,11 @@ a.work-destination:focus-visible {
 /* The HTML fallback keeps disclosures open when JavaScript is unavailable.
    In a JavaScript-capable page, collapse them before the external script
    arrives so the first grid paint cannot inherit the full details height. */
-.js .work-more:not([data-disclosure-ready]),
-.js .news-details:not([data-disclosure-ready]) {
+.js .work-more:not([data-disclosure-ready]) {
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
   transition: none;
-}
-
-.news-toggle {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  appearance: none;
-  color: var(--blue);
-  background: transparent;
-  border: 0;
-  border-radius: inherit;
-  cursor: pointer;
-}
-
-.news-toggle::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.news-toggle:focus-visible {
-  outline: none;
-}
-
-.news-toggle .icon {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  width: 18px;
-  height: 18px;
-  transition: transform .3s var(--ease);
-}
-
-.news-toggle[aria-expanded="true"] .icon {
-  right: 12px;
-  bottom: 12px;
-  transform: rotate(180deg);
-}
-
-/* Once the details rise above the card overlay, turn the disclosure into a
-   dedicated close control instead of leaving its full-card hit area behind the
-   expanded panel. */
-.news-toggle[aria-expanded="true"] {
-  z-index: 2;
-  inset: auto 8px 8px auto;
-  width: 44px;
-  height: 44px;
-  color: var(--blue);
-  background: var(--surface-soft);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-small);
-}
-
-.news-toggle[aria-expanded="true"]:hover {
-  color: var(--blue-dark);
-  border-color: var(--line);
-}
-
-.work-item-news:has(.news-toggle[aria-expanded="true"]) .news-details-inner {
-  padding-bottom: 52px;
-}
-
-.news-details {
-  position: relative;
-  z-index: 1;
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  visibility: visible;
-  transition: grid-template-rows .45s var(--ease), opacity .24s ease-out, visibility 0s;
-}
-
-.news-details-inner {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.news-details[aria-hidden="true"] {
-  grid-template-rows: 0fr;
-  opacity: 0;
-  visibility: hidden;
-  transition: grid-template-rows .45s var(--ease), opacity .2s ease-out, visibility 0s .45s;
-}
-
-.news-details.is-initializing {
-  transition: none;
-}
-
-.news-details-list {
-  margin: 4px 0 0;
-  padding: 0;
-}
-
-.news-details-list > div {
-  padding-block: 10px;
-  border-top: 1px solid var(--line-soft);
-}
-
-.news-details-list dt {
-  color: var(--ink);
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-
-.news-details-list dd {
-  margin: 3px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.news-details-list code {
-  color: var(--ink-soft);
-  font-family: inherit;
-  font-weight: 700;
-}
-
-.news-source-link {
-  min-height: 36px;
-  margin-top: 2px;
-  font-size: 11px;
 }
 
 .work-proof-footer {
@@ -1683,44 +1142,7 @@ a.work-destination:focus-visible {
   }
 
   .hero h1 span { white-space: nowrap; }
-
-  .device-stage {
-    min-height: 440px;
-  }
-
-  .phone {
-    width: clamp(180px, 13.3vw, 204px);
-    padding: 7px;
-    border-radius: 29px;
-  }
-
-  .phone::after { border-radius: 27px; }
-  .phone-screen { padding: 19px 9px 9px; border-radius: 23px; }
-  .phone-camera { top: 13px; }
-  .phone-camera-ios { width: 52px; height: 17px; }
-  .app-status { margin-bottom: 13px; }
-  .app-title { margin-bottom: var(--space-md); font-size: 11px; }
-  .app-title-ios { font-size: 14px; }
-  .focus-panel { min-height: 86px; margin-bottom: 13px; padding: 10px; }
-  .focus-panel strong { font-size: 13px; }
-  .focus-panel .mock-button { min-width: 42px; font-size: 6px; }
-  .progress-ring { top: 18px; right: 10px; width: 41px; height: 41px; border-width: 5px; }
-  .task-list { gap: 7px; font-size: 6px; }
-  .task-list strong { font-size: 8px; }
-  .activity-bars { height: 34px; gap: 7px; }
-  .app-nav { padding-top: var(--space-sm); font-size: 7px; }
   .device-label { font-size: .76rem; }
-
-  .shared-core {
-    width: 84px;
-    min-height: 104px;
-    padding: var(--space-md) 6px;
-    gap: 6px;
-  }
-
-  .core-mark { width: 28px; height: 28px; }
-  .shared-core strong { font-size: .66rem; }
-  .concept-note { display: none; }
 
   .quiet-cta { min-height: 80px; padding: 10px 42px; gap: 24px; }
 
@@ -2168,15 +1590,6 @@ a.work-destination:focus-visible {
     border-inline-end: 0;
   }
 
-  .device-stage {
-    min-height: 560px;
-  }
-
-  .shared-core {
-    width: 88px;
-    min-height: 116px;
-  }
-
   .featured-work {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2375,36 +1788,6 @@ a.work-destination:focus-visible {
     row-gap: 14px;
   }
 
-  .device-stage {
-    min-height: clamp(380px, 52vw, 468px);
-    width: min(100%, 690px);
-    margin-inline: auto;
-    grid-template-columns: 1fr 86px 1fr;
-  }
-
-  .core-connector { display: none; }
-
-  .phone { width: min(30vw, 170px); }
-
-  .app-status { margin-bottom: 12px; }
-  .app-title { margin-bottom: 10px; font-size: 10px; }
-  .app-title-ios { font-size: 14px; }
-  .focus-panel { min-height: 72px; margin-bottom: 8px; padding: 8px; }
-  .focus-panel strong { font-size: 12px; }
-  .progress-ring { top: 16px; right: 8px; width: 36px; height: 36px; border-width: 4px; }
-  .focus-panel .mock-button { min-width: 38px; font-size: 6px; }
-  .task-list { padding: 6px; gap: 4px; font-size: 6px; }
-  .task-list .mock-section-header strong { font-size: 8px; }
-  .task-row i { width: 7px; height: 7px; }
-  .activity-panel { min-height: 56px; margin-top: 6px; }
-  .activity-bars { height: 38px; gap: 3px; }
-  .app-nav { min-height: 34px; padding-top: 4px; }
-
-  .shared-core {
-    width: 84px;
-    min-height: 104px;
-  }
-
   .section { padding-block: 64px; }
 
   .section-work { padding-block: 0; }
@@ -2577,7 +1960,8 @@ a.work-destination:focus-visible {
     white-space: nowrap;
   }
 
-  .hero-actions .button-primary { grid-column: 1 / -1; }
+  .hero-actions .button-primary,
+  .contact-actions .button-primary { grid-column: 1 / -1; }
 
   .proof-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2605,54 +1989,7 @@ a.work-destination:focus-visible {
     font-size: 11px;
     line-height: 1.35;
   }
-
-  .device-stage {
-    min-height: 300px;
-    grid-template-columns: 1fr 54px 1fr;
-    gap: 0;
-  }
-
-  .device-stage::before { inset: 6% -12px 0; }
-
-  .phone {
-    width: min(34vw, 170px);
-    padding: 6px;
-    border-radius: 27px;
-  }
-
-  .phone-screen { padding: 16px 7px 7px; border-radius: 22px; }
-  .phone::after { border-radius: 25px; }
-  .phone-camera { top: var(--space-md); }
-  .phone-camera-ios { width: 48px; height: 16px; }
   .device-label { font-size: 11px; }
-  .app-status { margin-bottom: 10px; }
-  .app-title { margin-bottom: 10px; font-size: 9px; }
-  .app-title-ios { font-size: 12px; }
-  .focus-panel { min-height: 58px; margin-bottom: 6px; padding: 6px; }
-  .focus-panel strong { margin-bottom: 3px; font-size: 10px; }
-  .progress-ring { width: 28px; height: 28px; top: 14px; right: 6px; border-width: 3px; }
-  .focus-panel .mock-button { min-width: 34px; font-size: 6px; }
-  .task-list { padding: 5px; gap: 3px; font-size: 5.5px; }
-  .task-list .mock-section-header,
-  .task-list .mock-section-header strong { font-size: 6px; }
-  .task-row > span { gap: 4px; }
-  .task-row i { width: 6px; height: 6px; }
-  .activity-panel { min-height: 46px; margin-top: 5px; }
-  .activity-bars { height: 28px; gap: 5px; }
-  .activity-bars i { width: 4px; }
-  .app-nav { min-height: 30px; font-size: 5.5px; }
-  .app-nav-icon { width: 24px; height: 14px; }
-  .app-nav-icon svg { width: 9px; height: 9px; }
-
-  .shared-core {
-    width: 54px;
-    min-height: 76px;
-    padding: 8px var(--space-xs);
-    gap: var(--space-xs);
-  }
-
-  .core-mark { width: 22px; height: 22px; }
-  .shared-core strong { font-size: 8px; }
   .section { padding-block: 56px; }
 
   .section-work { padding-block: 0; }
@@ -2876,13 +2213,6 @@ a.work-destination:focus-visible {
 
 @media (max-width: 340px) {
   .hero h1 { font-size: 26px; }
-
-  .app-nav-item {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .app-nav-icon { width: 20px; }
 }
 
 /* Arabic is a distinct reading system, not a text swap. Keep its type open,
@@ -2922,7 +2252,7 @@ html[lang="ar"] .hero h1 span {
   justify-self: start;
 }
 
-html[lang="ar"] .role-line {
+.role-line {
   display: grid;
   justify-items: start;
   gap: 4px;
@@ -2930,9 +2260,12 @@ html[lang="ar"] .role-line {
 }
 
 html[lang="ar"] .role-tech {
+  text-align: right;
+}
+
+.role-tech {
   width: max-content;
   justify-self: start;
-  text-align: right;
 }
 
 html[dir="rtl"] .skip-link {
@@ -2994,33 +2327,6 @@ html[dir="rtl"] .process-list li:not(:last-child)::after {
   transform: translateX(-50%) rotate(-45deg);
 }
 
-html[dir="rtl"] .phone-screen,
-html[dir="rtl"] .app-status {
-  direction: ltr;
-}
-
-html[dir="rtl"] .app-nav,
-html[dir="rtl"] .activity-bars {
-  direction: rtl;
-}
-
-html[dir="rtl"] .app-title,
-html[dir="rtl"] .task-list,
-html[dir="rtl"] .activity-panel {
-  direction: rtl;
-}
-
-html[dir="rtl"] .focus-panel {
-  padding-inline: 64px 10px;
-  align-items: flex-end;
-  direction: rtl;
-}
-
-html[dir="rtl"] .progress-ring {
-  right: 12px;
-  left: auto;
-}
-
 @media (min-width: 901px) and (max-width: 1180px) {
   .primary-nav { gap: 24px; }
   .language-switch { padding-inline: 9px; }
@@ -3037,8 +2343,6 @@ html[dir="rtl"] .progress-ring {
 }
 
 @media (max-width: 900px) {
-  html[dir="rtl"] .focus-panel { padding-inline: 52px 8px; }
-  html[dir="rtl"] .progress-ring { right: 8px; }
 }
 
 @media (max-width: 640px) {
@@ -3085,9 +2389,6 @@ html[dir="rtl"] .progress-ring {
 
   html[dir="rtl"] .identity-name { text-align: start; }
   html[dir="rtl"] .hero h1 span:first-child { white-space: normal; }
-
-  html[dir="rtl"] .focus-panel { padding-inline: 40px 6px; }
-  html[dir="rtl"] .progress-ring { right: 6px; }
 
   html[dir="rtl"] .expertise-columns article,
   html[dir="rtl"] .expertise-columns article + article {

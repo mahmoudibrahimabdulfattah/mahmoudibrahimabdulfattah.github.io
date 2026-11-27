@@ -4,21 +4,21 @@
     switchToLight: 'التبديل إلى الوضع الفاتح',
     switchToDark: 'التبديل إلى الوضع الداكن',
     showLessWork: 'عرض مشاريع أقل',
-    showMoreWork: 'عرض 5 مشاريع أخرى',
-    hideDetails: 'إخفاء تفاصيل المشروع',
-    viewDetails: 'عرض تفاصيل المشروع',
+    showMoreWork: 'عرض 3 مشاريع أخرى',
     openNavigation: 'فتح قائمة التنقل',
     closeNavigation: 'إغلاق قائمة التنقل',
+    copyEmail: 'نسخ البريد',
+    copied: 'تم النسخ',
     years: (years) => `${years}+ سنوات`
   } : {
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
     showLessWork: 'Show less work',
-    showMoreWork: 'Show 5 more projects',
-    hideDetails: 'Hide project details',
-    viewDetails: 'View project details',
+    showMoreWork: 'Show 3 more projects',
     openNavigation: 'Open navigation',
     closeNavigation: 'Close navigation',
+    copyEmail: 'Copy email',
+    copied: 'Copied',
     years: (years) => `${years}+ years`
   };
 
@@ -90,28 +90,18 @@
     });
   }
 
-  const newsToggle = document.querySelector('[data-news-toggle]');
-  const newsDetails = document.querySelector('#news-shorts-details');
-  const newsToggleLabel = newsToggle?.querySelector('[data-news-toggle-label]');
-
-  if (newsToggle && newsDetails && newsToggleLabel) {
-    const setNewsExpanded = (expanded) => {
-      newsToggle.setAttribute('aria-expanded', String(expanded));
-      newsToggleLabel.textContent = expanded ? copy.hideDetails : copy.viewDetails;
-      newsDetails.setAttribute('aria-hidden', String(!expanded));
-      newsDetails.toggleAttribute('inert', !expanded);
-    };
-
-    newsDetails.classList.add('is-initializing');
-    setNewsExpanded(false);
-    newsDetails.dataset.disclosureReady = 'true';
-    newsToggle.hidden = false;
-    requestAnimationFrame(() => newsDetails.classList.remove('is-initializing'));
-
-    newsToggle.addEventListener('click', () => {
-      setNewsExpanded(newsToggle.getAttribute('aria-expanded') !== 'true');
+  document.querySelectorAll('[data-copy-email]').forEach((button) => {
+    const label = button.querySelector('[data-copy-email-label]');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail);
+        label.textContent = copy.copied;
+      } catch {
+        label.textContent = button.dataset.copyEmail; // clipboard blocked: show the address to copy by hand
+      }
+      setTimeout(() => { label.textContent = copy.copyEmail; }, 2000);
     });
-  }
+  });
 
   const menuButton = document.querySelector('[data-menu-toggle]');
   const menu = document.querySelector('[data-menu]');
@@ -217,40 +207,13 @@
     window.addEventListener('scroll', evaluate, { passive: true });
     window.addEventListener('resize', () => { measureHeight(); measure(); evaluate(); });
 
-    // Both disclosures animate `grid-template-rows` over .45s, so a single
-    // measurement on click would read a mid-animation height. The observer
-    // fires throughout each expansion and keeps the threshold correct.
-    const disclosureInners = document.querySelectorAll('.work-more-inner, .news-details-inner');
-    if (disclosureInners.length && typeof ResizeObserver === 'function') {
-      const disclosureObserver = new ResizeObserver(() => { measure(); evaluate(); });
-      disclosureInners.forEach((panel) => disclosureObserver.observe(panel));
-    }
-
-    // The observer above covers the frames of the expansion, but it is delivered
-    // by the rendering loop, which does not run in a background tab. The click
-    // and the timeout floor are what actually guarantee the threshold is correct
-    // once the panel has settled — the same reason `settle()` carries a timeout
-    // next to its requestAnimationFrame.
-    const disclosureControls = document.querySelectorAll('[data-work-toggle], [data-news-toggle]');
-    const disclosurePanels = document.querySelectorAll('#work-more, #news-shorts-details');
+    // Keep the contact dock aligned when project details or media change height.
+    const workSection = document.querySelector('#work');
     const remeasure = () => { measure(); evaluate(); };
-
-    if (disclosureControls.length) {
-      let panelTimer = 0;
-      disclosureControls.forEach((control) => {
-        control.addEventListener('click', () => {
-          remeasure();
-          clearTimeout(panelTimer);
-          panelTimer = setTimeout(remeasure, 500);
-        });
-      });
+    if (workSection && typeof ResizeObserver === 'function') {
+      new ResizeObserver(remeasure).observe(workSection);
     }
-
-    disclosurePanels.forEach((panel) => {
-      panel.addEventListener('transitionend', (event) => {
-        if (event.propertyName === 'grid-template-rows') remeasure();
-      });
-    });
+    workSection?.addEventListener('toggle', remeasure, true);
 
     measureHeight();
     measure();
