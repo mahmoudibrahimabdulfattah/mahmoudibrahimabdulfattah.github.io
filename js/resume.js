@@ -9,7 +9,8 @@
     closeNavigation: 'إغلاق قائمة التنقل',
     copyEmail: 'نسخ البريد',
     copied: 'تم النسخ',
-    years: (years) => `${years}+ سنوات`
+    years: (years) => `${years}+ سنوات`,
+    yearsWord: (years) => (['', 'سنة', 'سنتان', 'ثلاث سنوات', 'أربع سنوات', 'خمس سنوات', 'ست سنوات', 'سبع سنوات', 'ثماني سنوات', 'تسع سنوات', 'عشر سنوات'][years] || `${years} سنة`)
   } : {
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
@@ -19,7 +20,8 @@
     closeNavigation: 'Close navigation',
     copyEmail: 'Copy email',
     copied: 'Copied',
-    years: (years) => `${years}+ years`
+    years: (years) => `${years}+ years`,
+    yearsWord: (years) => (['', 'One year', 'Two years', 'Three years', 'Four years', 'Five years', 'Six years', 'Seven years', 'Eight years', 'Nine years', 'Ten years'][years] || `${years} years`)
   };
 
   const themeButton = document.querySelector('[data-theme-toggle]');
@@ -63,6 +65,10 @@
 
   document.querySelectorAll('[data-years]').forEach((element) => {
     element.textContent = copy.years(years);
+  });
+
+  document.querySelectorAll('[data-years-word]').forEach((element) => {
+    element.textContent = copy.yearsWord(years);
   });
 
   const workToggle = document.querySelector('[data-work-toggle]');
