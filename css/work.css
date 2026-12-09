@@ -261,14 +261,34 @@ html[lang="en"] .nashra-app-content::after { content: ''; position: absolute; in
 
 /* Evidence stays optional: direct credentials, a source sample and a short intro. */
 .hero-intro-link, .skill-proof-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: var(--blue); font-size: .8125rem; font-weight: 600; line-height: 1.5; text-align: start; cursor: pointer; }
-.hero-intro-link { margin-top: 6px; max-width: 100%; font-size: .75rem; }
-.hero-intro-link .icon { width: 18px; height: 18px; }
-.hero-intro-link:hover, .skill-proof-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-intro-link { display: grid; grid-template-columns: 56px minmax(0, 1fr); width: 100%; max-width: 176px; margin-top: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); color: var(--ink); font-size: .75rem; font-weight: 700; }
+.hero-intro-thumbnail { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; background: #0b1220; }
+.hero-intro-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.hero-intro-play { position: absolute; inset: 0; display: grid; place-items: center; width: 26px; height: 26px; margin: auto; border-radius: 50%; background: #155eef; color: #fff; }
+.hero-intro-play svg { width: 18px; height: 18px; }
+.hero-intro-caption { display: grid; gap: 2px; min-width: 0; }
+.hero-intro-duration { color: var(--muted); font-size: .6875rem; font-weight: 600; }
+.hero-intro-link:hover { border-color: var(--blue); background: var(--surface-blue); }
+@media (min-width: 1024px) {
+  /* Use the portrait column's spare space without adding a row to the copy. */
+  .hero-intro-link { width: max-content; max-width: none; align-self: flex-start; grid-template-columns: 32px max-content; }
+  .hero-intro-caption > span { white-space: nowrap; }
+  .hero-intro-thumbnail { width: 32px; height: 32px; aspect-ratio: 1; background: transparent; }
+  .hero-intro-thumbnail img { display: none; }
+  .hero-intro-play { width: 32px; height: 32px; }
+  .hero-intro-play svg { width: 21px; height: 21px; }
+}
+.skill-proof-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero-intro-link:focus-visible, .skill-proof-link:focus-visible, .certificate-list a:focus-visible, .certificate-more summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .skill-proof-links { display: flex; flex-wrap: wrap; column-gap: 16px; }
 /* A clickable engineering sample, separate from the store products. */
-.cv-showcase { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.cv-showcase { position: relative; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .cv-showcase > * { min-width: 0; }
+.cv-showcase > .cv-device-art { max-width: 320px; }
+@media (min-width: 641px) and (max-width: 1023px) {
+  .cv-showcase { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 20px; }
+  .cv-showcase > .cv-device-art { max-width: 240px; }
+}
 .cv-showcase:has(.cv-showcase-open:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
 .cv-showcase:hover { border-color: var(--blue); }
 .cv-showcase h3 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.5; }
@@ -328,11 +348,14 @@ html[dir="rtl"] .cv-gallery .story-gallery-controls svg, html[dir="rtl"] .creden
 .intro-dialog .intro-play:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
 @media (max-width: 640px) {
   .hero-intro { grid-template-areas: "portrait name" "portrait role" "headline headline" "lede lede" "actions actions" "intro intro"; }
-  .hero-intro-link { grid-area: intro; justify-self: start; margin: 0; font-size: .8125rem; }
-  .cv-showcase { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
-  .cv-device-art { aspect-ratio: 1; }
-  .cv-device-art .cv-device-desktop, .cv-device-art .cv-device-web, .cv-device-art .cv-device-android { display: none; }
-  .cv-device-art .cv-device-ios { width: 40%; left: 50%; right: auto; top: 50%; transform: translate(-50%, -50%); }
+  .hero-intro-link { grid-area: intro; justify-self: stretch; max-width: none; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; margin: 6px 0 0; padding: 10px; font-size: .875rem; }
+  .hero-intro-play { width: 32px; height: 32px; }
+  .hero-intro-play svg { width: 21px; height: 21px; }
+  .cv-showcase { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+  .cv-showcase > .cv-device-art { width: 100%; max-width: none; aspect-ratio: 1.65; }
+  .project-dialog .cv-device-art { aspect-ratio: 1; }
+  .project-dialog .cv-device-art .cv-device-desktop, .project-dialog .cv-device-art .cv-device-web, .project-dialog .cv-device-art .cv-device-android { display: none; }
+  .project-dialog .cv-device-art .cv-device-ios { width: 40%; left: 50%; right: auto; top: 50%; transform: translate(-50%, -50%); }
   .certificate-row { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
   .certificate-row .issuer-tile { width: 40px; height: 40px; }
   .certificate-thumbnail { grid-column: 2; width: 120px; }
